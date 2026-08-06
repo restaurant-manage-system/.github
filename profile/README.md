@@ -1,60 +1,142 @@
-# 404Found
+# 404Found Restaurant Platform
 
-A multi-brand restaurant & retail platform — built as a full-stack portfolio project showcasing a real-world, multi-service production architecture.
+A sanitized portfolio version of selected repositories from a production restaurant platform used for reservations, takeaway workflows, content management, and internal restaurant operations.
 
-> **Note:** This is a sanitized portfolio version of a commercial project. All branding, contact details, media, and credentials have been replaced with fictional placeholders. No real business data is included.
+The public repositories preserve representative application structure, business workflows, and deployment patterns while removing or replacing business-identifying information, customer data, credentials, media, and production-specific configuration.
+
+> This organisation is intended for portfolio review and technical discussion. It is not a byte-for-byte copy of the live production environment.
 
 ---
 
-## What this is
+## Relationship to the production system
 
-A single shared backend powers four independent customer-facing storefronts plus an internal admin panel — six services in total, each independently built, containerized, and deployable.
+This GitHub organisation is based on selected work from a live commercial restaurant project.
 
-```
+- No real customer, reservation, order, or staff data is included.
+- Secrets, credentials, private keys, and production environment files are not included.
+- Business names, contact details, branding, images, domains, and account information have been removed or replaced.
+- Some integrations, configuration values, deployment details, and operational documentation have been simplified or sanitized.
+- The repositories are provided as representative portfolio code rather than a complete production backup.
+
+---
+
+## Platform overview
+
+The platform is organised as six services:
+
+- four customer-facing Next.js applications
+- one internal administrator application
+- one shared Express and Prisma backend
+
+```text
                           ┌──────────────────────────────┐
-                          │        404found-net           │
-                          │   (Docker bridge network)     │
-                          │                                │
-  company-page  ──────────┤  Landing page (brand hub)      │
-  restaurant-frontend ─────┤  Reservations + takeaway       │
-  market-frontend  ────────┤  Grocery store showcase        │
-  milktea-frontend  ───────┤  Bubble tea & sushi bowls       │
-  admin-frontend  ─────────┤  Staff dashboard (internal)    │
-  backend  ─────────────────┤  Shared REST API + Postgres    │
-                          │                                │
+                          │        404found-net          │
+                          │    Docker bridge network     │
+                          │                              │
+  company-page ───────────┤  Landing page / service hub  │
+  restaurant-frontend ────┤  Reservations and takeaway   │
+  market-frontend ────────┤  Product showcase            │
+  milktea-frontend ───────┤  Menu and location content   │
+  admin-frontend ─────────┤  Internal staff application  │
+  backend ────────────────┤  Shared REST API + Postgres  │
+                          │                              │
                           └──────────────────────────────┘
 ```
 
-All frontends are independent Next.js apps that talk to one shared Express/Prisma backend through a server-side proxy. Each service has its own Dockerfile, docker-compose setup, and CI/CD pipeline.
+The frontend applications communicate with a shared Express and Prisma backend. The services are separated into individual repositories and include their own application and container configuration.
 
 ---
 
 ## Repositories
 
-| Repo | Description |
-|------|-------------|
-| [404found-backend](https://github.com/restaurant-manage-system/404found-backend) | Shared REST API — Express, TypeScript, Prisma, PostgreSQL. Auth, reservations, takeaway orders, product catalog, announcements, feedback. |
-| [404found-company-page](https://github.com/restaurant-manage-system/404found-company-page) | Brand landing page linking to all three storefronts. |
-| [404found-restaurant-frontend](https://github.com/restaurant-manage-system/404found-restaurant-frontend) | Table reservations + takeaway ordering for the restaurant brand. |
-| [404found-market-frontend](https://github.com/restaurant-manage-system/404found-market-frontend) | Product showcase for the grocery store brand. |
-| [404found-milktea-frontend](https://github.com/restaurant-manage-system/404found-milktea-frontend) | Menu, locations, and ordering info for the milk tea brand. |
-| [404found-admin-frontend](https://github.com/restaurant-manage-system/404found-admin-frontend) | Internal staff dashboard — reservations, orders, product/announcement management, role-based access. |
+| Repository | Description |
+|---|---|
+| [404found-backend](https://github.com/restaurant-manage-system/404found-backend) | Shared REST API built with Express, TypeScript, Prisma, and PostgreSQL. Includes authentication, reservations, takeaway orders, product content, announcements, feedback, and administrator workflows. |
+| [404found-company-page](https://github.com/restaurant-manage-system/404found-company-page) | Landing page connecting the customer-facing services. |
+| [404found-restaurant-frontend](https://github.com/restaurant-manage-system/404found-restaurant-frontend) | Customer application for table reservations, restaurant content, and takeaway workflows. |
+| [404found-market-frontend](https://github.com/restaurant-manage-system/404found-market-frontend) | Customer-facing product and store-content application. |
+| [404found-milktea-frontend](https://github.com/restaurant-manage-system/404found-milktea-frontend) | Customer-facing menu, location, and product-content application. |
+| [404found-admin-frontend](https://github.com/restaurant-manage-system/404found-admin-frontend) | Internal application for managing reservations, orders, products, announcements, feedback, notifications, and role-based access. |
+| [docs](https://github.com/restaurant-manage-system/docs) | Sanitized technical, deployment, usage, and operations documentation for the public portfolio version. |
 
 ---
 
-## Tech stack
+## Technology overview
 
-- **Frontend:** Next.js (Pages Router), TypeScript, CSS Modules, i18n (Finnish/English)
-- **Backend:** Express, TypeScript, Prisma ORM, PostgreSQL
-- **Infra:** Docker, Docker Compose, Nginx reverse proxy, GitHub Actions
-- **Integrations:** JWT auth, OTP email flows, image CDN, thermal printer API, Google Maps
+### Frontend
+
+- Next.js
+- React
+- TypeScript
+- CSS Modules
+- Finnish and English content support
+
+### Backend and data
+
+- Node.js
+- Express
+- TypeScript
+- Prisma ORM
+- PostgreSQL
+- REST APIs
+- Swagger / OpenAPI
+
+### Tools and delivery
+
+- Git
+- Docker
+- Docker Compose
+- Nginx
+- GitHub Actions
+
+### Selected integrations
+
+- JWT-based administrator authentication
+- OTP email workflows
+- email notifications
+- image hosting and delivery
+- printer-related workflows
+- Google Maps
+
+Some integration details and production-specific configuration are intentionally excluded or replaced in the public repositories.
 
 ---
 
-## Architecture highlights
+## Representative architecture and workflow features
 
-- Independently deployable services sharing one Docker network and one backend API
-- Server-side API proxying so backend credentials never reach the browser
-- Role-based admin access (`boss` / `restaurant`) with JWT auth
-- Per-service Nginx subdomain/path-based routing with HTTPS
-- CI/CD pipelines per service (build → test → deploy)
+- Separate customer-facing and administrator applications sharing one backend API
+- Independent application repositories and container configurations
+- Server-side proxying between frontend applications and the backend
+- Role-based administrator access
+- Reservation availability and capacity-related business rules
+- Takeaway ordering and product-management workflows
+- Finnish and English content support
+- Nginx routing and HTTPS deployment patterns
+- Database migrations and seed-data support
+- API documentation with Swagger / OpenAPI
+- Selected GitHub Actions workflow examples
+
+---
+
+## Production context
+
+The original live platform supports day-to-day restaurant operations, including reservations, takeaway content, announcements, customer communication, and administrator workflows.
+
+The reservation system processed more than 2,000 non-cancelled reservations by August 2026.
+
+Live customer-facing site:
+
+[https://okiniiri.fi/restaurant/en](https://okiniiri.fi/restaurant/en)
+
+---
+
+## Portfolio note
+
+These repositories are intended to demonstrate representative project structure, business workflows, integration patterns, troubleshooting context, and deployment-related experience.
+
+They should not be interpreted as:
+
+- a complete copy of the production infrastructure
+- a complete production data export
+- a record of every historical implementation or configuration
+- a claim that every component was designed or implemented independently by one person
